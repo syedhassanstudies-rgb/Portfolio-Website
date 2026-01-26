@@ -29,7 +29,6 @@ ul{
 body{
     background-color:var(--gradient-end);
     color:var(--text-color);
-    overflow: hidden;
     padding: 20px;
 }
 .bg-gradient{
