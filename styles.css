@@ -358,7 +358,7 @@ footer ul li a:hover{
     opacity: 1;
 }
 footer span{
-    font-size: 0.9;
+    font-size: 0.9rem;
     color: var(--text-color);
     opacity: 0.4;
     margin: 20px 0px 40px 0px;
@@ -369,7 +369,7 @@ footer span{
 .about-heading{
     font-size: 2.8rem;
     font-weight: 500;
-    text-transform: 0px 15px;
+    text-transform: uppercase;
     padding: 0px 15px;
 }
 .about-img-text{
@@ -579,7 +579,7 @@ footer span{
 }
 .contact-container{
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
     grid-gap: 20px;
     margin: auto;
     margin-bottom: -20px;
@@ -594,6 +594,7 @@ footer span{
     grid-gap: 20px;
     border: 1px solid var(--border-color);
     align-items: center;
+    min-width: 0;
 }
 .contact-icon{
     width: 50px;
@@ -609,6 +610,7 @@ footer span{
 .contact-text{
     display: flex;
     flex-direction: column;
+    min-width: 0;
 }
 .contact-text strong{ 
     color: var(--text-color);
@@ -621,6 +623,8 @@ footer span{
 .contact-text span{
     color: var(--text-color);
     font-weight: 500;
+    overflow-wrap: break-word;
+    word-break: break-all;
 }
 .blog-grid{
     position: relative;
@@ -647,38 +651,54 @@ footer span{
 .menu-btn{
     display: none;
 }
+
+/* ── Tablet / large breakpoint ─────────────────────────────────────────── */
 @media(max-width:1100px){
     .main-grid{
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: 1fr 1fr;
     }
     .profile-grid-box,
     .about-project-container,
     .contact-grid{
-        grid-column: 1/3;
+        grid-column: 1 / 3;
     }
     .service-grid,
-    .project-count-grid{
+    .project-count-grid,
+    .social-grid,
+    .blog-grid{
         grid-column: auto;
     }
+    .project-box-container{
+        grid-template-columns: 1fr 1fr;
+    }
+    .project-box-container .project-box:last-child:nth-child(odd){
+        grid-column: 1 / 3;
+    }
 }
+
+/* ── Mobile nav + layout ────────────────────────────────────────────────── */
 @media(max-width:850px){
+    body{
+        padding: 12px;
+    }
     header nav{
         position: relative;
         width: 100%;
-        padding: 20px;
+        padding: 16px 12px;
     }
     header nav .menu{
         display: none;
         position: absolute;
-        left: 0px;
+        left: 0;
         top: 100%;
         width: 100%;
         z-index: 100;
         background-color: #0c0c0c;
+        border-radius: 0 0 16px 16px;
     }
     header nav .menu li a{
-        margin: 0px;
-        padding: 20px;
+        margin: 0;
+        padding: 18px 20px;
         border-top: 1px solid var(--border-color);
         width: 100%;
         display: flex;
@@ -689,7 +709,7 @@ footer span{
     .navigation .menu-icon{
         cursor: pointer;
         float: right;
-        padding: 10px 0px;
+        padding: 10px 0;
         position: relative;
         user-select: none;
         z-index: 106;
@@ -701,7 +721,6 @@ footer span{
         height: 2px;
         width: 25px;
         transition: background 0.2s ease-out;
-   
     }
     .navigation .menu-icon .nav-icon::after,
     .navigation .menu-icon .nav-icon::before{
@@ -732,41 +751,124 @@ footer span{
     .navigation .menu-btn:checked ~ .menu{
         display: block;
     }
-    .main-grid,
-    .profile-grid-box,
-    .about-project-container,
-    .project-count-grid{
+
+    /* main grid goes to 1 column */
+    .main-grid{
         grid-template-columns: 1fr;
+        margin: 30px auto;
     }
+
+    /* all wide items collapse to full width */
     .profile-grid-box,
     .about-project-container,
-    .contact-grid{
-        grid-column: 1/2;
+    .contact-grid,
+    .service-grid,
+    .project-count-grid,
+    .social-grid,
+    .blog-grid{
+        grid-column: 1 / 2;
     }
-    .marquee-grid-box{
-        grid-column: auto;
-    }
+
+    /* profile card: stack image above text */
     .profile-grid-box{
-        padding: 30px;
+        grid-template-columns: 1fr;
+        padding: 24px;
+        gap: 20px;
+    }
+    .profile-box-img{
+        max-height: 300px;
     }
     .profile-box-text p{
-        width: 80%;
+        width: 100%;
     }
+    .profile-box-text img{
+        position: static;
+        margin-left: auto;
+        margin-top: 15px;
+    }
+
+    /* about-project inner grid: stack to 1 column */
+    .about-project-container{
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+    /* marquee should NOT span 2 cols when parent is 1 col */
+    .marquee-grid-box{
+        grid-column: 1 / 2;
+    }
+
+    /* project count: keep 3 boxes side-by-side */
+    .project-count-grid{
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
     .service-icon{
-        margin-top: 0px;
+        margin-top: 0;
         margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
     }
     .contact-grid .contact-grid-top-icon{
         display: none;
+    }
+
+    /* about-main-grid: 1 col layout */
+    .about-main-grid{
+        grid-template-columns: 1fr;
+    }
+    .about-main-grid .contact-grid{
+        grid-column: 1 / 2;
+    }
 }
+
+/* ── Small phones ───────────────────────────────────────────────────────── */
+@media(max-width:500px){
+    body{
+        padding: 8px;
+    }
+    /* project count boxes: stack vertically on tiny screens */
+    .project-count-grid{
+        grid-template-columns: 1fr;
+    }
+    .grid-project-box span{
+        font-size: 1.6rem;
+    }
+    /* shrink social circles */
+    .social-container a{
+        width: 60px;
+        height: 60px;
+        font-size: 1.2rem;
+    }
+    .contact-grid h2{
+        font-size: 1.6rem;
+        line-height: 2rem;
+    }
+    .blog-grid > i{
+        font-size: 60px;
+    }
+    .grid-text strong{
+        font-size: 1rem;
+    }
+    /* contact page */
+    .contact-heading{
+        font-size: 1.6rem;
+    }
+    .contact-container{
+        grid-template-columns: 1fr;
+    }
+    .contact-container .contact-box:last-child{
+        grid-column: auto;
+    }
 }
-/* about page responsive */
+
+/* ── About page responsive ──────────────────────────────────────────────── */
 @media(max-width:1050px){
     .about-img-text{
         grid-template-columns: 1fr 1fr;
     }
 }
-@media(max-width: 800px){
+@media(max-width:800px){
     .about-img-text{
         grid-template-columns: 1fr;
     }
@@ -776,65 +878,53 @@ footer span{
     .edu-work-container{
         grid-template-columns: 1fr;
     }
-    .about-main-grid .contact-grid{
-        grid-column: auto;
-    }
     .about-heading{
         font-size: 1.8rem;
     }
     .about-img-container{
         padding: 15px;
     }
+    .about-text h1{
+        font-size: 1.4rem;
+    }
 }
-/*service page responsive*/
+
+/* ── Services page responsive ───────────────────────────────────────────── */
 @media(max-width:700px){
     .service-box-container{
         grid-template-columns: 1fr;
     }
     .service-container h1{
         font-size: 1.8rem;
+        letter-spacing: 2px;
     }
 }
-@media(max-width:1100px){
-    .project-box-container{
-        grid-template-columns: 1fr 1fr;
-    }
-    .project-box-container .project-box:last-child{
-        grid-column: 1/3;
-    }
-}
+
+/* ── Projects page responsive ───────────────────────────────────────────── */
 @media(max-width:600px){
     .project-box-container{
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr;
     }
     .project-box-container .project-box:last-child{
-        grid-column: 1/2;
+        grid-column: auto;
     }
     .project-container h1{
         font-size: 1.8rem;
+        letter-spacing: 2px;
     }
-}
-/* Tablet */
-@media (max-width: 1024px){
-    .contact-container{
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .contact-container .contact-box:last-child{
-        grid-column: 1 / 3;
+    .project-box-img{
+        height: 180px;
     }
 }
 
-/* Mobile */
-@media (max-width: 724px){
+/* ── Contact page responsive ────────────────────────────────────────────── */
+@media(max-width:724px){
     .contact-container{
         grid-template-columns: 1fr;
     }
-
     .contact-container .contact-box:last-child{
         grid-column: auto;
     }
-
     .contact-heading{
         font-size: 1.8rem;
         text-align: center;
